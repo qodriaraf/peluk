@@ -1,0 +1,23 @@
+# Blueprint Render untuk Peluk. Kode aplikasi dikemas di bundle.b64 (tar.gz base64).
+services:
+  - type: web
+    name: peluk
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: base64 -d bundle.b64 | tar xz && ls
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: STUDIO_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: MIDTRANS_SERVER_KEY
+        sync: false
+      - key: MIDTRANS_CLIENT_KEY
+        sync: false
+      - key: MIDTRANS_IS_PRODUCTION
+        value: "false"
